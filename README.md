@@ -14,6 +14,7 @@ This repository hosts versioned, downloadable devotional content packages for th
 catalogue.json
 schemas/catalogue.schema.json
 schemas/manifest.schema.json
+schemas/stories.schema.json
 examples/sample-manifest.json
 packages/<package-id>/<version>.zip
 ```
@@ -22,8 +23,10 @@ packages/<package-id>/<version>.zip
 Each ZIP contains `manifest.json`, `stories.json`, `attribution.json`, and an optional `images/` directory.
 
 - The manifest identifies the package, version, languages, app compatibility and content files.
-- Stories use stable package-local IDs and retain original source URLs.
-- Attribution records original sources, authors/publishers, licences and source URLs.
+- `stories.json` is an object with `contentVersion: 1` and a `stories` array.
+- Each story has a stable package-local `id`, `title`, `contentHtml`, and `sourceUrl`; optional fields include excerpt, sourceName, language, categories, publishedAt and a relative image path.
+- Validate story IDs for uniqueness and verify every referenced image exists inside the archive.
+- Attribution records original sources, authors/publishers, licences and source URLs. A source URL alone does not grant redistribution rights.
 - Images are local to the package and referenced by relative paths.
 
 ## Validation and safety
