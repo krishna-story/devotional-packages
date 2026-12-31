@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "packageId": "sample-devotional-stories",
+  "name": "Sample Devotional Stories",
+  "description": "A small example package used to validate the package importer.",
+  "version": "1.0.0",
+  "minAppVersion": "1.2",
+  "languages": ["en"],
+  "storyCount": 1,
+  "contentFile": "stories.json",
+  "attributionFile": "attribution.json",
+  "coverImage": "images/cover.webp",
+  "createdAt": "2026-12-31T00:00:00Z",
+  "updatedAt": "2026-12-31T00:00:00Z"
+}
