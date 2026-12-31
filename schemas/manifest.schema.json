@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Krishna Story Package Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packageId", "name", "version", "minAppVersion", "languages", "storyCount", "contentFile", "attributionFile"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "packageId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 1000 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "minAppVersion": { "type": "string" },
+    "languages": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } },
+    "storyCount": { "type": "integer", "minimum": 1 },
+    "contentFile": { "const": "stories.json" },
+    "attributionFile": { "const": "attribution.json" },
+    "coverImage": { "type": "string", "pattern": "^images/[A-Za-z0-9._-]+$" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}
